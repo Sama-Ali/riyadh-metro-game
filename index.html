@@ -89,9 +89,8 @@ body{
   background:linear-gradient(180deg,#fff 10%,#ffe28a 55%,#ff9a4d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 .8vh 0 rgba(42,20,88,.9)) drop-shadow(0 2vh 3vh rgba(0,0,0,.4));animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-1.2vh)}}
-.teacher{margin-top:1.2vh;font-weight:800;font-size:clamp(15px,2.4vh,24px);padding:1vh 2.6vh;border-radius:1.6vh;
-  background:rgba(20,33,61,.72);box-shadow:0 0 0 .3vh rgba(255,255,255,.85),0 1vh 2vh rgba(0,0,0,.3);display:flex;align-items:center;gap:1vh}
-.teacher::before{content:"👩‍🏫"}
+.teacher{position:fixed;z-index:7;left:50%;bottom:0;height:7.5vh;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;
+  font-weight:800;font-size:clamp(14px,2.3vh,22px);color:#fff;letter-spacing:.01em;text-shadow:0 .2vh .6vh rgba(0,0,0,.5);pointer-events:none}
 .sub{font-size:clamp(16px,2.6vh,26px);font-weight:700;opacity:.92;max-width:40ch}
 .go{margin-top:1vh;font-family:'Lalezar',cursive;font-size:clamp(24px,4.4vh,44px);border:0;cursor:pointer;color:var(--ink);
   padding:1.4vh 6vh 1.6vh;border-radius:99px;background:linear-gradient(180deg,#fff3b0,var(--gold) 55%,#ffa928);
@@ -303,7 +302,6 @@ body{
     <h1 class="title">لعبة مترو الرياض</h1>
     <p class="sub">اركبي المترو، أجيبي عن سؤال كل محطة، وانطلقي حتى تصلي إلى وجهتكِ!</p>
     <button class="go" id="startBtn">انطلقي ◀</button>
-    <div class="teacher">الأستاذة: نشوى هبرة</div>
     <div class="lines"><span style="background:var(--blue)"></span><span style="background:var(--rred)"></span><span style="background:var(--orange)"></span><span style="background:var(--yellow)"></span><span style="background:var(--green)"></span><span style="background:var(--purple)"></span></div>
   </div>
 </section>
@@ -317,7 +315,6 @@ body{
 <section class="screen" id="end">
   <div class="hero">
     <div class="trophy">🏁</div>
-    <div class="teacher">الأستاذة: نشوى هبرة</div>
     <h2 class="dest">لقد وصلتِ إلى وجهتكِ .</h2>
     <div class="stars" id="stars3"><span>⭐</span><span>⭐</span><span>⭐</span></div>
     <p class="score" id="score"></p>
@@ -325,6 +322,7 @@ body{
   </div>
 </section>
 
+<div class="teacher">الأستاذة: نشوى هبرة</div>
 <div class="toast" id="toast"></div>
 <canvas id="fx"></canvas>
 
