@@ -35,7 +35,7 @@ body{
 .rail::after{content:"";position:absolute;inset:auto 0 -6vh 0;height:6vh;
   background:repeating-linear-gradient(90deg,transparent 0 18vw,#2b2150 18vw 19.4vw);}
 .ground{position:fixed;left:0;right:0;bottom:0;height:7.5vh;background:linear-gradient(#2a1a4d,#120a2a);pointer-events:none}
-#train{position:fixed;bottom:9.9vh;left:50%;width:min(64vw,760px);transform:translateX(-50%);pointer-events:none;z-index:2;
+#train{position:fixed;bottom:9.9vh;left:50%;width:min(64vw,760px,80vh);transform:translateX(-50%);pointer-events:none;z-index:2;
   filter:drop-shadow(0 1.2vh 1.6vh rgba(0,0,0,.45))}
 #train.idle{animation:hum 1.6s ease-in-out infinite}
 @keyframes hum{50%{transform:translateX(-50%) translateY(-.25vh)}}
@@ -80,15 +80,18 @@ body{
 .screen{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:13vh 4vw 26vh;
   opacity:0;pointer-events:none;transition:opacity .5s}
 .screen.show{opacity:1;pointer-events:auto}
-#start,#end{z-index:6;padding:4vh 4vw 26vh}
+#start,#end{z-index:6;padding:11vh 4vw 28vh}
 
 .hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2.2vh}
 .badge{font-weight:800;font-size:clamp(13px,2vh,20px);letter-spacing:.02em;padding:.8vh 2vh;border-radius:99px;
   background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);backdrop-filter:blur(6px)}
-.title{font-family:'Lalezar',cursive;font-weight:400;line-height:1.05;font-size:clamp(54px,12vh,140px);
+.title{font-family:'Lalezar',cursive;font-weight:400;line-height:1.05;font-size:clamp(44px,min(12vh,15vw),140px);
   background:linear-gradient(180deg,#fff 10%,#ffe28a 55%,#ff9a4d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 .8vh 0 rgba(42,20,88,.9)) drop-shadow(0 2vh 3vh rgba(0,0,0,.4));animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-1.2vh)}}
+.teacher{margin-top:1.2vh;font-weight:800;font-size:clamp(15px,2.4vh,24px);padding:1vh 2.6vh;border-radius:1.6vh;
+  background:rgba(20,33,61,.72);box-shadow:0 0 0 .3vh rgba(255,255,255,.85),0 1vh 2vh rgba(0,0,0,.3);display:flex;align-items:center;gap:1vh}
+.teacher::before{content:"👩‍🏫"}
 .sub{font-size:clamp(16px,2.6vh,26px);font-weight:700;opacity:.92;max-width:40ch}
 .go{margin-top:1vh;font-family:'Lalezar',cursive;font-size:clamp(24px,4.4vh,44px);border:0;cursor:pointer;color:var(--ink);
   padding:1.4vh 6vh 1.6vh;border-radius:99px;background:linear-gradient(180deg,#fff3b0,var(--gold) 55%,#ffa928);
@@ -163,11 +166,11 @@ body{
 .toast.bad{color:#ffd0d8;font-size:clamp(28px,6vh,64px)}
 
 /* end */
-.trophy{font-size:16vh;line-height:1;filter:drop-shadow(0 2vh 3vh rgba(255,190,60,.6));animation:float 3s ease-in-out infinite}
-.dest{font-family:'Lalezar',cursive;font-size:clamp(40px,9vh,104px);line-height:1.1;
+.trophy{font-size:min(11vh,18vw);line-height:1;filter:drop-shadow(0 2vh 3vh rgba(255,190,60,.6));animation:float 3s ease-in-out infinite}
+.dest{font-family:'Lalezar',cursive;font-size:clamp(34px,min(9vh,11vw),104px);line-height:1.1;
   background:linear-gradient(180deg,#fff,#ffe28a 60%,#ffab4d);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 .7vh 0 rgba(42,20,88,.9))}
-.stars{display:flex;gap:2vh;font-size:8vh}
+.stars{display:flex;gap:2vh;font-size:min(8vh,11vw)}
 .stars span{opacity:.25;filter:grayscale(1);transform:scale(.6);transition:all .5s cubic-bezier(.2,1.6,.4,1)}
 .stars span.on{opacity:1;filter:none;transform:scale(1)}
 .score{font-weight:800;font-size:clamp(16px,2.6vh,26px);opacity:.92}
@@ -298,8 +301,9 @@ body{
   <div class="hero">
     <div class="badge">🚇 رحلة الحساب السريعة</div>
     <h1 class="title">لعبة مترو الرياض</h1>
-    <p class="sub">اركب المترو، أجب عن سؤال كل محطة، وانطلق حتى تصل إلى وجهتك!</p>
-    <button class="go" id="startBtn">انطلق ◀</button>
+    <p class="sub">اركبي المترو، أجيبي عن سؤال كل محطة، وانطلقي حتى تصلي إلى وجهتكِ!</p>
+    <button class="go" id="startBtn">انطلقي ◀</button>
+    <div class="teacher">الأستاذة: نشوى هبرة</div>
     <div class="lines"><span style="background:var(--blue)"></span><span style="background:var(--rred)"></span><span style="background:var(--orange)"></span><span style="background:var(--yellow)"></span><span style="background:var(--green)"></span><span style="background:var(--purple)"></span></div>
   </div>
 </section>
@@ -313,8 +317,8 @@ body{
 <section class="screen" id="end">
   <div class="hero">
     <div class="trophy">🏁</div>
-    <div class="badge">لعبة مترو الرياض</div>
-    <h2 class="dest">لقد وصلت إلى وجهتك .</h2>
+    <div class="teacher">الأستاذة: نشوى هبرة</div>
+    <h2 class="dest">لقد وصلتِ إلى وجهتكِ .</h2>
     <div class="stars" id="stars3"><span>⭐</span><span>⭐</span><span>⭐</span></div>
     <p class="score" id="score"></p>
     <button class="go" id="againBtn">رحلة جديدة ↻</button>
@@ -417,7 +421,7 @@ function choose(btn){
     btn.classList.add('right');
     $('answers').classList.add('lock');
     play('sCorrect');
-    toast(['أحسنت! 🎉','رائع! ⭐','ممتاز! 🚀','بطل! 🏆','صحيح! ✨'][idx % 5], 'good');
+    toast(['أحسنتِ! 🎉','رائعة! ⭐','ممتازة! 🚀','بطلة! 🏆','صحيح! ✨'][idx % 5], 'good');
     const r = btn.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, 90);
     setTimeout(nextStation, 1100);
@@ -425,7 +429,7 @@ function choose(btn){
     missed = true;
     btn.classList.add('wrong');
     play('sWrong');
-    toast('حاول مرة أخرى 💪', 'bad');
+    toast('حاولي مرة أخرى 💪', 'bad');
   }
 }
 
@@ -473,7 +477,7 @@ function finish(){
   $('end').classList.add('show');
   const n = QUESTIONS.length;
   const stars = firstTry === n ? 3 : firstTry >= n - 2 ? 2 : 1;
-  $('score').textContent = `أجبت عن ${ar(firstTry)} من ${ar(n)} أسئلة من المحاولة الأولى`;
+  $('score').textContent = `أجبتِ عن ${ar(firstTry)} من ${ar(n)} أسئلة من المحاولة الأولى`;
   const ss = document.querySelectorAll('#stars3 span');
   ss.forEach(s => s.classList.remove('on'));
   ss.forEach((s, i) => { if(i < stars) setTimeout(() => { s.classList.add('on'); play('sCorrect'); }, 500 + i * 450); });
